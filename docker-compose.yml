@@ -1,0 +1,39 @@
+# docker compose up  ->  http://127.0.0.1:8080  (fake backend, fictional seed data)
+services:
+  office:
+    build: .
+    environment:
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-fake}
+      AI_PROVIDER: ${AI_PROVIDER:-none}
+      MATTER_SUBFOLDERS: ${MATTER_SUBFOLDERS:-}
+      # SharePoint backend (set STORAGE_BACKEND=sharepoint); values from your shell or a .env file next to this
+      SHAREPOINT_SITE_ID: ${SHAREPOINT_SITE_ID:-}
+      SHAREPOINT_HOST: ${SHAREPOINT_HOST:-}
+      SHAREPOINT_SITE_PATH: ${SHAREPOINT_SITE_PATH:-}
+      MS_TENANT_ID: ${MS_TENANT_ID:-}
+      MS_CLIENT_ID: ${MS_CLIENT_ID:-}
+      MS_CLIENT_SECRET: ${MS_CLIENT_SECRET:-}
+      # Microsoft sign-in (required): see README "Sign-in"
+      AUTH_TENANT_ID: ${AUTH_TENANT_ID:-}
+      AUTH_CLIENT_ID: ${AUTH_CLIENT_ID:-}
+      AUTH_CLIENT_SECRET: ${AUTH_CLIENT_SECRET:-}
+      AUTH_REDIRECT_URI: ${AUTH_REDIRECT_URI:-http://localhost:8080/auth/callback}
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:-}
+      AUTH_ALLOWED_USERS: ${AUTH_ALLOWED_USERS:-}
+      AUTH_ALLOWED_GROUPS: ${AUTH_ALLOWED_GROUPS:-}
+      AUTH_SESSION_HOURS: ${AUTH_SESSION_HOURS:-}
+      AUTH_IDLE_MINUTES: ${AUTH_IDLE_MINUTES:-}
+      AUTH_GRAPH_SCOPES: ${AUTH_GRAPH_SCOPES:-}
+      FAKE_SEED: ${FAKE_SEED:-1}
+      # AI for the optional Ask page
+      AI_MODEL: ${AI_MODEL:-}
+      BEDROCK_REGION: ${BEDROCK_REGION:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
